@@ -18,11 +18,10 @@ sources:
   - Sources/GlossMap/Reach.swift (reach directions and depth)
   - Sources/GlossMap/ReachWhy.swift (why a change reaches a type)
   - Sources/GlossMap/Changes.swift (the change reason and the changes figure)
-  - Sources/GlossMap/ChangedFindings.swift (findings that fall on a change)
   - Sources/GlossMap/Highlight.swift (code colored by kind)
 # The one file this video explains: always watched, and `lyceum embed gloss-map` shows the video in it.
 explains: "Sources/GlossMap/README.md"
-verified: "c2effe0758ea"
+verified: "5ecc8d3995d1"
 ---
 
 <!--
@@ -74,14 +73,12 @@ Graph Layout places the boxes in rows, top to bottom. It runs once, in Swift, so
 
 ## 04 · change — What a change reaches
 
-> Visual: A small graph of five nodes. One node is tinted gold and labelled "changed". Two nodes above it and one below are lit, with arrows to it. A card slides in beside the graph with two lines: "why it changed" and "why it relies on it". At the end a line of code underneath, "ChangedFindings", with a pill "only touched declarations".
+> Visual: A small graph of five nodes. One node is tinted gold and labelled "changed". Two nodes above it and one below are lit, with arrows to it. A card slides in beside the graph with two lines: "why it changed" and "why it relies on it".
 
 For a change, Gloss Map finds what the change reaches. That is the blast radius, drawn from the types that changed, outward.
 
 A reach can follow what a type depends on, what uses it, or both.
 
 For each type reached, the map can say why. Why the thing it relies on changed, from the branch's story. And why it relies on that thing, from the docs.
-
-Findings are judged the same way. Changed Findings keeps only the findings on declarations the change added or changed. Code nobody touched can't fail the change.
 
 Gloss Map decides what to show. The app and the page just draw it.

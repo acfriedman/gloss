@@ -19,10 +19,9 @@ sources:
   - Sources/GlossModel/InterfaceDiff.swift (the kinds of change; matching by name, moves)
   - Sources/GlossModel/ChangeCommits.swift (the commits behind each change, by git blame)
   - Sources/GlossModel/ChangeStory.swift (the story file, and StoryCoverage)
-  - Sources/GlossRead/Mentions.swift (the roles of a mention)
 # The one file this video explains: always watched, and `lyceum embed gloss-model` shows the video in it.
 explains: "Sources/GlossModel/README.md"
-verified: "c2effe0758ea"
+verified: "378fec1ca10d"
 ---
 
 <!--

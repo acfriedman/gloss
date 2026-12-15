@@ -19,7 +19,7 @@ sources:
 # The one file this video explains: always watched.
 explains: "Sources/GlossPage/README.md"
 
-verified: "c2effe0758ea"
+verified: "5a8ae5469da0"
 ---
 
 <!--

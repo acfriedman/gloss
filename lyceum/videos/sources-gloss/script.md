@@ -12,14 +12,13 @@ pronounce: {}
 # `lyceum stale` watches them; `lyceum stale --mark sources-gloss` records the commit they were checked at.
 sources:
   - Sources/gloss/README.md (the page told: the summary, the Overview and the Topics)
-  - Sources/gloss/main.swift (the four commands, their options and exit statuses)
-  - Sources/gloss/ChangeLint.swift (staged and since: only the declarations a change touched)
+  - Sources/gloss/main.swift (the three commands, their options and exit statuses)
   - Sources/gloss/Export.swift (the interface JSON, schema 2)
   - Sources/gloss/StoryCheck.swift (gloss story and its exit statuses)
   - Sources/gloss/Bench.swift (the timed phases and the table)
 # The one file this video explains: always watched, and `lyceum embed sources-gloss` shows the video in it.
 explains: "Sources/gloss/README.md"
-verified: "c2effe0758ea"
+verified: "85222dcbaa73"
 ---
 
 <!--
@@ -29,22 +28,22 @@ paragraph is narration, spoken in order.
 
 # Intent
 
-- **Point:** the gloss command is the front door to everything else. One program with four jobs: lint, export the interface, check a branch's story, and time the app's work. Its output is plain enough for Xcode, a build server, or a commit hook to use as is.
+- **Point:** the gloss command is the front door to everything else. One program with three jobs: export the interface, check a branch's story, and time the app's work. The lint is Swift Lucid's own command. Its exit statuses let other tools trust it.
 - **Angle:** start with the one line a developer types, then walk the four jobs, ending on how exit statuses let other tools trust it.
 - **Length:** about a minute and a half, four scenes.
 - **Notes:** everything comes from Sources/gloss. Code on screen is simplified where marked.
 
-## 01 · lint — The lint, and only what changed
+## 01 · lint — Three jobs, and not the lint
 
-> Visual: A terminal card in the middle. A command line "gloss Sources" types in. Below it three diagnostic lines appear, in compiler format (simplified): "Foo.swift:12:5: error: ..." in red and one in gold for a warning. A tag "Xcode" and a tag "commit hook" sit to the right with arrows from the output. Then the command changes to "gloss --since main Sources" and the diagnostics shrink to one line, with a caption "only what the change touched".
+> Visual: A terminal card in the middle with "gloss" typed in. Three tags fan out from it: "interface", "story", "bench". Then a separate card on the right, "swiftlucid", labelled "the lint", with an arrow from it to a tag "Xcode" and a tag "commit hook". A line below: "gloss shows the lint's findings by the house style, .swiftlucid.json". Finally the command "gloss Sources" with the usage message and a chip "64 usage".
 
-The gloss command is the way in to everything else. Point it at a folder, and it lints.
+The gloss command is the way in to everything else. It has three jobs: export the interface, check a branch's story, and time the app's work.
 
-It reads the whole of each path, and reports every finding. Each one prints in the format a compiler uses. So Xcode shows it inline, a build server can read it, and a commit hook can stop on it.
+The lint is not one of them. That is the command from Swift Lucid, and it prints the findings for Xcode, a build server, or a commit hook.
 
-Two options narrow the lint to a change. Staged judges the next commit. Since takes a revision, and judges your branch against it.
+Gloss still shows the lint's findings, by the project's house style. It reads that style from a Swift Lucid file. But it does not print them.
 
-Either way, the whole change is read, so links into untouched files still resolve. But only findings on declarations the change added or changed are reported.
+Give gloss anything else, and it prints its usage, and stops with status sixty-four.
 
 ## 02 · interface — The interface as data
 
@@ -72,10 +71,10 @@ The exit status says the rest. Zero for a complete story. One for gaps, or no st
 
 ## 04 · bench — Timing, and the exit statuses
 
-> Visual: A table card titled "gloss bench" with columns "phase", "runs", "total ms", "max ms" and three rows: "read files", "trails", "highlight members" (illustrative values omitted: show dashes). A caption "the app's work, without the app". Then a row of status chips along the bottom: "0 clean", "1 errors", "64 usage", "65 style file broken", "66 no such path".
+> Visual: A table card titled "gloss bench" with columns "phase", "runs", "total ms", "max ms" and three rows: "read files", "trails", "highlight members" (illustrative values omitted: show dashes). A caption "the app's work, without the app". Then a row of status chips along the bottom: "64 usage", "65 style file broken", "66 no such path".
 
 The last job is the bench. It does the work the app does for a package, and times each phase.
 
 It reads the files, builds the map, narrows the list as you type, lays out every level, and works on the pages of the busiest types. Then it prints a table. For each phase, how many times it ran, how long it took in all, and its slowest run. A slow phase shows at a glance, and a change that slows one shows against an earlier run.
 
-The command also keeps its promises to other tools. The lint exits with one only when there are errors, so a style can bring a rule in as a warning first. A missing value gives usage status. A broken style file stops the run. And a path that does not exist is an error, so a typo cannot pass as a clean run.
+The command also keeps its promises to other tools. A missing value gives usage status. A broken style file stops the run. And a path that does not exist is an error, so a typo cannot pass as a clean run.
